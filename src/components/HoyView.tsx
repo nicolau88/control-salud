@@ -136,6 +136,7 @@ export const HoyView: React.FC<HoyViewProps> = ({
   );
 
   const kcalGoal = parseNum(config.kcal_objetivo) ?? 2200;
+  const protGoal = parseNum(config.proteinas_objetivo_g) ?? 160;
   const currentKcalNum = parseNum(kcal);
   const kcalDiff = currentKcalNum !== null ? Math.round(currentKcalNum - kcalGoal) : null;
 
@@ -579,14 +580,15 @@ export const HoyView: React.FC<HoyViewProps> = ({
         </div>
 
         <div className="stat-tile">
-          <span className="stat-label">Media Móvil 7 Días</span>
+          <span className="stat-label">Prom. Prote Semanal</span>
           <span className="stat-value">
-            {latestMovingAvg?.mediaMovil7d
-              ? `${formatNum(latestMovingAvg.mediaMovil7d, 2)} kg`
+            {currentWeekSummary?.promProteinas !== null &&
+            currentWeekSummary?.promProteinas !== undefined
+              ? `${currentWeekSummary.promProteinas} g`
               : '—'}
           </span>
           <span className="stat-meta">
-            Meta etapa: {config.peso_objetivo_kg || '74.0'} kg
+            Objetivo: {protGoal} g ({currentWeekSummary?.diasProteinas ?? 0}/7 días)
           </span>
         </div>
 

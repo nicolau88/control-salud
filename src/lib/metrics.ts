@@ -125,10 +125,12 @@ export interface WeeklySummary {
   label: string;
   promPeso: number | null;
   promKcal: number | null;
+  promProteinas: number | null;
   deficitGramosSem: number | null;
   deltaKgSem: number | null;
   diasPesados: number;
   diasKcal: number;
+  diasProteinas: number;
   sesionesGym: number;
   sesionesPadel: number;
   minutosCardio: number;
@@ -146,6 +148,7 @@ export function computeWeeklySummaries(
     {
       weights: number[];
       kcals: number[];
+      proteins: number[];
       steps: number[];
       gymDates: Set<string>;
       padelCount: number;
@@ -160,6 +163,7 @@ export function computeWeeklySummaries(
       bucket = {
         weights: [],
         kcals: [],
+        proteins: [],
         steps: [],
         gymDates: new Set(),
         padelCount: 0,
@@ -175,9 +179,11 @@ export function computeWeeklySummaries(
     const b = ensureWeek(d.Fecha);
     const w = parseNum(d.Peso_Kg);
     const k = parseNum(d.Kcal);
+    const p = parseNum(d.Proteinas_g);
     const s = parseNum(d.Pasos);
     if (w !== null) b.weights.push(w);
     if (k !== null) b.kcals.push(k);
+    if (p !== null) b.proteins.push(p);
     if (s !== null) b.steps.push(s);
   }
 
@@ -210,6 +216,10 @@ export function computeWeeklySummaries(
         : null;
     const promKcal =
       b.kcals.length > 0 ? Math.round(b.kcals.reduce((x, y) => x + y, 0) / b.kcals.length) : null;
+    const promProteinas =
+      b.proteins.length > 0
+        ? Math.round(b.proteins.reduce((x, y) => x + y, 0) / b.proteins.length)
+        : null;
     const pasosPromedio =
       b.steps.length > 0 ? Math.round(b.steps.reduce((x, y) => x + y, 0) / b.steps.length) : null;
 
@@ -236,10 +246,12 @@ export function computeWeeklySummaries(
       label: `${formatShortDateEs(mon)} – ${formatShortDateEs(sun)}`,
       promPeso,
       promKcal,
+      promProteinas,
       deficitGramosSem,
       deltaKgSem,
       diasPesados: b.weights.length,
       diasKcal: b.kcals.length,
+      diasProteinas: b.proteins.length,
       sesionesGym: b.gymDates.size,
       sesionesPadel: b.padelCount,
       minutosCardio: b.cardioMins,

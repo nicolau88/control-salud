@@ -391,19 +391,21 @@ export const HoyView: React.FC<HoyViewProps> = ({
                 2. Cierre del día
               </h2>
               <p className="card-desc">
-                Antes de acostarte · Meta diaria: {kcalGoal} kcal
+                Antes de acostarte · Meta: {kcalGoal} kcal · {protGoal} g prote
               </p>
             </div>
-            {(parseNum(existingRow?.Kcal) !== null || parseNum(existingRow?.Pasos) !== null) && (
+            {(parseNum(existingRow?.Kcal) !== null ||
+              parseNum(existingRow?.Proteinas_g) !== null ||
+              parseNum(existingRow?.Pasos) !== null) && (
               <span className="badge badge-blue">
                 <CheckCircle2 size={13} aria-hidden="true" /> Cargado
               </span>
             )}
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '0.75rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '0.6rem' }}>
             <div className="field">
-              <label htmlFor="input-kcal">Calorías del día (kcal)</label>
+              <label htmlFor="input-kcal">Calorías (kcal)</label>
               <input
                 id="input-kcal"
                 name="kcal"
@@ -415,12 +417,28 @@ export const HoyView: React.FC<HoyViewProps> = ({
                 onChange={(e) => setKcal(e.target.value)}
                 aria-describedby="kcal-help"
                 className="tabular"
-                style={{ fontSize: '1.2rem', fontWeight: 750 }}
+                style={{ fontSize: '1.15rem', fontWeight: 750 }}
               />
             </div>
 
             <div className="field">
-              <label htmlFor="input-pasos">Pasos del día</label>
+              <label htmlFor="input-prot">Proteínas (g)</label>
+              <input
+                id="input-prot"
+                name="proteinas_g"
+                type="text"
+                inputMode="decimal"
+                enterKeyHint="next"
+                placeholder={`Meta ${protGoal}`}
+                value={proteinas}
+                onChange={(e) => setProteinas(e.target.value)}
+                className="tabular"
+                style={{ fontSize: '1.15rem', fontWeight: 750 }}
+              />
+            </div>
+
+            <div className="field">
+              <label htmlFor="input-pasos">Pasos</label>
               <input
                 id="input-pasos"
                 name="pasos"
@@ -431,7 +449,7 @@ export const HoyView: React.FC<HoyViewProps> = ({
                 value={pasos}
                 onChange={(e) => setPasos(e.target.value)}
                 className="tabular"
-                style={{ fontSize: '1.2rem', fontWeight: 700 }}
+                style={{ fontSize: '1.15rem', fontWeight: 700 }}
               />
             </div>
           </div>
@@ -446,7 +464,7 @@ export const HoyView: React.FC<HoyViewProps> = ({
                 `+${kcalDiff} kcal por encima de tu meta diaria (${kcalGoal} kcal).`
               )
             ) : (
-              'Ingresá tus calorías totales y los pasos realizados hoy.'
+              'Ingresá calorías, gramos de proteína y pasos realizados hoy.'
             )}
           </span>
 
@@ -466,23 +484,10 @@ export const HoyView: React.FC<HoyViewProps> = ({
 
           <details className="card-elevated">
             <summary style={{ cursor: 'pointer', fontWeight: 650, fontSize: '0.86rem' }}>
-              Macros opcionales, suplementos extra y notas
+              Carbos, grasas, suplementos extra y notas
             </summary>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginTop: '0.8rem' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.5rem' }}>
-                <div className="field">
-                  <label htmlFor="input-prot">Proteínas (g)</label>
-                  <input
-                    id="input-prot"
-                    name="proteinas_g"
-                    type="text"
-                    inputMode="decimal"
-                    placeholder={config.proteinas_objetivo_g || '160'}
-                    value={proteinas}
-                    onChange={(e) => setProteinas(e.target.value)}
-                    className="tabular"
-                  />
-                </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.5rem' }}>
                 <div className="field">
                   <label htmlFor="input-carb">Carbos (g)</label>
                   <input
